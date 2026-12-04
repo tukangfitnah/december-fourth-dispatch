@@ -2,176 +2,276 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The World in One Day — Friday 4 December 2026</title>
+<title>The World in One Day &mdash; Friday, 4 December 2026</title>
 <style>
+  :root {
+    --paper: #f6f1e7;
+    --ink: #161616;
+    --red: #b02a20;
+    --rule: #161616;
+    --soft: #5a544a;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    width: 1024px; height: 1024px; overflow: hidden;
-    background: #f6f1e7;
-    font-family: Georgia, "Times New Roman", "Noto Serif", serif;
-    color: #161616;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
   }
-  .page { width: 1024px; height: 1024px; padding: 26px 34px 22px; }
+  .sheet {
+    width: 1024px;
+    height: 1024px;
+    margin: 0 auto;
+    padding: 30px 40px 26px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
 
-  /* ---------- Masthead ---------- */
-  .mast-top {
-    display: flex; justify-content: space-between;
-    font-family: "DejaVu Sans", sans-serif; font-size: 12px; font-weight: 700;
-    letter-spacing: 2px; color: #6b6252; text-transform: uppercase;
+  /* ---------- top strip ---------- */
+  .strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    border-bottom: 3px double var(--rule);
     padding-bottom: 8px;
   }
-  header { text-align: center; border-top: 4px solid #161616; border-bottom: 4px solid #161616; padding: 10px 0 8px; }
-  header h1 { font-size: 62px; line-height: 1; letter-spacing: 1px; font-weight: 900; }
-  header h1 .red { color: #b02a20; }
-  header .dateline {
-    margin-top: 8px; font-family: "DejaVu Sans", sans-serif;
-    font-size: 19px; font-weight: 700; letter-spacing: 6px; color: #b02a20;
+  .strip .right { color: var(--red); font-weight: bold; }
+
+  /* ---------- nameplate ---------- */
+  header { text-align: center; padding: 16px 0 12px; }
+  h1 {
+    font-size: 66px;
+    line-height: .95;
+    font-weight: 900;
+    letter-spacing: -.01em;
   }
-  header .tagline {
-    margin-top: 4px; font-family: "DejaVu Sans", sans-serif;
-    font-size: 12px; letter-spacing: 3px; color: #6b6252; text-transform: uppercase;
+  h1 .red { color: var(--red); }
+  .dateline {
+    margin-top: 10px;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: .42em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+  .tagline {
+    margin-top: 7px;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--soft);
+  }
+  .thick-rule {
+    border: none;
+    border-top: 4px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    height: 6px;
+    margin-top: 12px;
   }
 
-  /* ---------- Lead story ---------- */
+  /* ---------- lead story ---------- */
   .lead {
-    margin-top: 16px; height: 196px;
-    border: 2px solid #161616; background: #fffdf6;
     display: flex;
+    gap: 22px;
+    border: 2px solid var(--rule);
+    margin-top: 16px;
+    padding: 18px 20px;
   }
-  .lead .text { flex: 1; padding: 16px 20px; }
+  .lead-body { flex: 1 1 auto; }
   .kicker {
-    font-family: "DejaVu Sans", sans-serif; font-size: 13px; font-weight: 700;
-    letter-spacing: 2.5px; text-transform: uppercase; color: #b02a20; margin-bottom: 7px;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--red);
   }
-  .lead h2 { font-size: 37px; line-height: 1.08; font-weight: 900; }
-  .lead p { margin-top: 9px; font-size: 16.5px; line-height: 1.38; color: #33302a; }
-  .lead .bignum {
-    flex: 0 0 168px; background: #161616; color: #f6f1e7;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  .lead-body h2 {
+    font-size: 36px;
+    line-height: 1.05;
+    margin: 8px 0 10px;
   }
-  .lead .bignum .n { font-size: 84px; line-height: 0.95; font-weight: 900; color: #f6f1e7; }
-  .lead .bignum .cap {
-    margin-top: 6px; font-family: "DejaVu Sans", sans-serif; font-size: 11.5px;
-    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-align: center;
-    line-height: 1.45; padding: 0 10px;
+  .lead-body p {
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+  .death-toll {
+    flex: 0 0 148px;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 10px;
+  }
+  .death-toll .num {
+    font-size: 74px;
+    font-weight: 900;
+    line-height: .9;
+  }
+  .death-toll .cap {
+    margin-top: 8px;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.4;
+    letter-spacing: .04em;
   }
 
-  /* ---------- Story grid ---------- */
-  .grid { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  /* ---------- story grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+    margin-top: 6px;
+    flex: 1 1 auto;
+  }
   .card {
-    height: 152px; background: #fffdf6; border: 1.5px solid #161616;
-    border-top: 5px solid #b02a20; padding: 11px 14px 9px;
-    display: flex; flex-direction: column;
+    border-top: 1px solid var(--rule);
+    padding: 12px 0 10px;
   }
-  .card .top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .card .kicker { margin-bottom: 5px; }
-  .card svg { width: 30px; height: 30px; flex: 0 0 30px; }
-  .card h3 { font-size: 19.5px; line-height: 1.16; font-weight: 900; }
-  .card p { margin-top: 6px; font-size: 14px; line-height: 1.32; color: #33302a; }
+  .card .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card .head svg { flex: 0 0 auto; }
+  .card h3 {
+    font-size: 19.5px;
+    line-height: 1.15;
+    margin: 7px 0 6px;
+  }
+  .card p {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #2b2b2b;
+  }
 
-  /* ---------- Footer ---------- */
+  /* ---------- footer ---------- */
   .also {
-    margin-top: 14px; border-top: 2px solid #161616; border-bottom: 2px solid #161616;
-    padding: 9px 2px 10px; font-size: 15px; line-height: 1.45; color: #161616;
+    border-top: 3px solid var(--rule);
+    padding-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
   }
   .also b {
-    font-family: "DejaVu Sans", sans-serif; font-size: 12.5px; letter-spacing: 2px;
-    color: #b02a20; text-transform: uppercase;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--red);
   }
+  .also .city { font-weight: bold; }
   .sources {
-    margin-top: 10px; font-family: "DejaVu Sans", sans-serif;
-    font-size: 11.5px; letter-spacing: 0.4px; color: #6b6252; text-align: center;
+    margin-top: 10px;
+    text-align: center;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: .05em;
+    color: var(--soft);
   }
 </style>
 </head>
 <body>
-<div class="page">
+<!-- dispatch-04 handset broadsheet — authored fresh 2026-12-05, no copied lines -->
+<div class="sheet">
 
-  <div class="mast-top">
+  <div class="strip">
     <span>One image &middot; Seven stories</span>
-    <span>World news</span>
+    <span class="right">World news</span>
   </div>
 
   <header>
     <h1>THE WORLD <span class="red">IN ONE DAY</span></h1>
-    <div class="dateline">FRIDAY &middot; 4 DECEMBER 2026</div>
+    <div class="dateline">Friday &middot; 4 December 2026</div>
     <div class="tagline">The day&rsquo;s world news &mdash; at a glance</div>
   </header>
+  <hr class="thick-rule">
 
   <section class="lead">
-    <div class="text">
+    <div class="lead-body">
       <div class="kicker">Kyiv &mdash; War in Ukraine</div>
       <h2>Kyiv holds a day of mourning</h2>
       <p>Flags fly at half-mast for the 13 people killed in Russian strikes on the capital on 2 and 3 December, a day after President Zelenskyy pressed allies for more air defences.</p>
     </div>
-    <div class="bignum">
-      <div class="n">13</div>
+    <div class="death-toll">
+      <div class="num">13</div>
       <div class="cap">killed in Kyiv strikes on 2&ndash;3 Dec</div>
     </div>
   </section>
 
-  <div class="grid">
-    <div class="card">
-      <div class="top">
-        <div class="kicker">Beijing</div>
-        <svg viewBox="0 0 32 32" fill="none" stroke="#b02a20" stroke-width="2"><circle cx="16" cy="16" r="13"/><path d="M16 8l2.2 5.4 5.8.5-4.4 3.8 1.3 5.7L16 20.2 11.1 23.4l1.3-5.7L8 13.9l5.8-.5z" fill="#b02a20" stroke="none"/></svg>
+  <main class="grid">
+
+    <article class="card">
+      <div class="head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#b02a20"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <span class="kicker">Beijing</span>
       </div>
       <h3>Kim heads home after first state visit to China in 44 years</h3>
       <p>Kim Jong Un crosses back into North Korea by train at dawn on Friday; Pyongyang says the trip took ties to a &ldquo;new higher stage&rdquo;.</p>
-    </div>
+    </article>
 
-    <div class="card">
-      <div class="top">
-        <div class="kicker">Seoul</div>
-        <svg viewBox="0 0 32 32" fill="none" stroke="#b02a20" stroke-width="2"><path d="M16 5v22M8 27h16M16 8l-8 4M16 8l8 4M8 12l-3 7a3.5 3.5 0 0 0 7 0zM24 12l-3 7a3.5 3.5 0 0 0 7 0z"/></svg>
+    <article class="card">
+      <div class="head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b02a20" stroke-width="2"><path d="M12 3v18M5 7h14M7 21h10M12 6L5 8l-2 5a3.5 3.5 0 0 0 7 0L8 8M12 6l7 2 2 5a3.5 3.5 0 0 1-7 0l2-5"/></svg>
+        <span class="kicker">Seoul</span>
       </div>
       <h3>Court cuts Yoon&rsquo;s jail term to 23 years</h3>
       <p>An appeals court reduces the ex-president&rsquo;s sentence over drone flights into North Korea tied to his failed martial-law bid.</p>
-    </div>
+    </article>
 
-    <div class="card">
-      <div class="top">
-        <div class="kicker">Rome</div>
-        <svg viewBox="0 0 32 32" fill="none" stroke="#b02a20" stroke-width="2"><rect x="4" y="6" width="24" height="14" rx="2"/><path d="M4 20h24M8 26h16M8 12h4M20 12h4M8 16h4M20 16h4"/></svg>
+    <article class="card">
+      <div class="head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b02a20" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M3 12h18"/></svg>
+        <span class="kicker">Rome</span>
       </div>
       <h3>Italy&rsquo;s general strike halts trains, flights and schools</h3>
       <p>Grassroots unions walk out for 24 hours across transport and public services; rallies are planned in 11 cities.</p>
-    </div>
+    </article>
 
-    <div class="card">
-      <div class="top">
-        <div class="kicker">Caracas</div>
-        <svg viewBox="0 0 32 32" fill="none" stroke="#b02a20" stroke-width="2"><path d="M6 26V6M6 7h16l-4 5 4 5H6"/></svg>
+    <article class="card">
+      <div class="head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#b02a20"><path d="M2 21h20v-2H2v2zm2-4h4v-7H6v7zm6 0h4V7h-4v10zm6 0h4V4h-4v13z"/></svg>
+        <span class="kicker">Caracas</span>
       </div>
       <h3>Gonz&aacute;lez returns from exile after two years</h3>
       <p>The opposition leader lands in Caracas to a hero&rsquo;s welcome, greeted by Mar&iacute;a Corina Machado and crowds calling for elections.</p>
-    </div>
+    </article>
 
-    <div class="card">
-      <div class="top">
-        <div class="kicker">Odisha</div>
-        <svg viewBox="0 0 32 32" fill="none" stroke="#b02a20" stroke-width="2"><path d="M13 4h6M14 4v6l-3 5v13h10V15l-3-5V4"/></svg>
+    <article class="card">
+      <div class="head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b02a20" stroke-width="2"><path d="M9 2h6v3l-1 1v4.5L18 18a2 2 0 0 1-1.8 3H7.8A2 2 0 0 1 6 18l4-7.5V6L9 5V2z"/></svg>
+        <span class="kicker">Odisha</span>
       </div>
       <h3>At least 15 dead in suspected fake-liquor poisoning</h3>
       <p>Officials in India&rsquo;s Odisha state blame illicit alcohol; local media report a higher toll of 24.</p>
-    </div>
+    </article>
 
-    <div class="card">
-      <div class="top">
-        <div class="kicker">Sydney</div>
-        <svg viewBox="0 0 32 32" fill="none" stroke="#b02a20" stroke-width="2"><path d="M5 9l11-5 11 5-11 5zM5 15l11 5 11-5M5 21l11 5 11-5"/></svg>
+    <article class="card">
+      <div class="head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b02a20" stroke-width="2"><path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="7.5" r="1.6" fill="#b02a20" stroke="none"/></svg>
+        <span class="kicker">Sydney</span>
       </div>
       <h3>Court finds Woolworths misled shoppers on discounts</h3>
       <p>Australia&rsquo;s Federal Court rules the supermarket&rsquo;s &ldquo;Prices Dropped&rdquo; tickets were not genuine discounts.</p>
+    </article>
+
+  </main>
+
+  <footer>
+    <div class="also">
+      <b>Also today &mdash;</b>
+      <span class="city">Paris:</span> France and Britain host about 40 nations to tighten action against Russia&rsquo;s shadow fleet &middot;
+      <span class="city">Geneva:</span> World Chess Championship: Game 9 tonight &mdash; Sindarov leads Gukesh 5&ndash;3 after Thursday&rsquo;s draw &middot;
+      <span class="city">Maryland:</span> former Trump adviser John Bolton is sentenced today; prosecutors seek five years in prison.
     </div>
-  </div>
-
-  <div class="also">
-    <b>Also today &mdash;</b>
-    Paris: France and Britain host about 40 nations to tighten action against Russia&rsquo;s shadow fleet &middot; Geneva: World Chess Championship: Game 9 tonight &mdash; Sindarov leads Gukesh 5&ndash;3 after Thursday&rsquo;s draw &middot; Maryland: former Trump adviser John Bolton is sentenced today; prosecutors seek five years in prison.
-  </div>
-
-  <div class="sources">Sources: Reuters &middot; AP &middot; AFP &middot; Yonhap &middot; Chess.com &mdash; stories as reported on 4 December 2026</div>
+    <div class="sources">Sources: Reuters &middot; AP &middot; AFP &middot; Yonhap &middot; Chess.com &mdash; stories as reported on 4 December 2026</div>
+  </footer>
 
 </div>
 </body>
